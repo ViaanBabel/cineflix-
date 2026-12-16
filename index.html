@@ -31,7 +31,7 @@
       justify-content: space-between;
       align-items: center;
       padding: 1.2rem 6%;
-      background: rgba(11, 12, 16, 0.9);
+      background: rgba(11, 12, 16, 0.95);
       position: sticky;
       top: 0;
       z-index: 100;
@@ -46,10 +46,15 @@
       text-decoration: none;
     }
 
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+    }
+
     nav a {
       color: var(--text-main);
       text-decoration: none;
-      margin-left: 1.5rem;
       font-size: 0.95rem;
     }
 
@@ -57,6 +62,71 @@
       color: var(--accent-red);
     }
 
+    /* Admin Panel */
+    .admin-panel {
+      display: none;
+      background: #111827;
+      border-bottom: 2px solid var(--accent-red);
+      padding: 2rem 6%;
+    }
+
+    .admin-panel.active {
+      display: block;
+    }
+
+    .admin-panel h2 {
+      font-size: 1.25rem;
+      margin-bottom: 0.3rem;
+      color: #fca5a5;
+    }
+
+    .admin-note {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 1.2rem;
+    }
+
+    .admin-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .admin-field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .admin-field label {
+      font-size: 0.85rem;
+      color: #d1d5db;
+    }
+
+    .admin-field input,
+    .admin-field textarea {
+      background: #1f2937;
+      border: 1px solid #374151;
+      color: #fff;
+      padding: 0.6rem 0.75rem;
+      border-radius: 6px;
+      font-size: 0.95rem;
+    }
+
+    .admin-field textarea {
+      min-height: 80px;
+      resize: vertical;
+    }
+
+    .admin-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 0.5rem;
+    }
+
+    /* Hero */
     .hero {
       position: relative;
       padding: 5rem 6%;
@@ -92,6 +162,7 @@
       font-size: 1.5rem;
       line-height: 1.2;
       margin-top: 0.3rem;
+      text-transform: uppercase;
     }
 
     .hero-info {
@@ -138,16 +209,16 @@
     }
 
     .btn {
-      padding: 0.85rem 1.5rem;
+      padding: 0.7rem 1.3rem;
       border: none;
       border-radius: 8px;
-      font-size: 0.98rem;
+      font-size: 0.92rem;
       font-weight: 600;
       cursor: pointer;
       text-decoration: none;
       display: inline-flex;
       align-items: center;
-      gap: 0.5rem;
+      gap: 0.4rem;
       transition: transform 0.15s ease, opacity 0.15s ease;
     }
 
@@ -167,6 +238,11 @@
       border: 1px solid rgba(255, 255, 255, 0.2);
     }
 
+    .btn-sm {
+      padding: 0.4rem 0.8rem;
+      font-size: 0.82rem;
+    }
+
     .container {
       padding: 3rem 6%;
     }
@@ -180,7 +256,7 @@
 
     .cast-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
       gap: 1.2rem;
     }
 
@@ -189,6 +265,7 @@
       padding: 1.2rem;
       border-radius: 10px;
       border: 1px solid #1f2937;
+      position: relative;
     }
 
     .cast-card h3 {
@@ -199,6 +276,22 @@
     .cast-card p {
       font-size: 0.85rem;
       color: var(--text-muted);
+    }
+
+    .remove-cast {
+      display: none;
+      margin-top: 0.75rem;
+      background: #7f1d1d;
+      color: #fecaca;
+      border: none;
+      padding: 0.25rem 0.55rem;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      cursor: pointer;
+    }
+
+    body.admin-mode .remove-cast {
+      display: inline-block;
     }
 
     footer {
@@ -218,26 +311,69 @@
     <nav>
       <a href="#overview">Overview</a>
       <a href="#cast">Cast</a>
+      <button class="btn btn-secondary btn-sm" id="adminToggleBtn" onclick="toggleAdmin()">Admin</button>
     </nav>
   </header>
 
+  <!-- Admin Editor Panel -->
+  <section class="admin-panel" id="adminPanel">
+    <h2>Admin Content Editor</h2>
+    <p class="admin-note">Changes save to this browser's local storage. Passcode: <strong>cineflix123</strong></p>
+
+    <div class="admin-grid">
+      <div class="admin-field">
+        <label for="editTitle">Movie Title</label>
+        <input type="text" id="editTitle" />
+      </div>
+      <div class="admin-field">
+        <label for="editStudio">Studio / Label</label>
+        <input type="text" id="editStudio" />
+      </div>
+      <div class="admin-field">
+        <label for="editRating">Rating Badge</label>
+        <input type="text" id="editRating" />
+      </div>
+      <div class="admin-field">
+        <label for="editSynopsis">Synopsis</label>
+        <textarea id="editSynopsis"></textarea>
+      </div>
+    </div>
+
+    <div class="admin-grid">
+      <div class="admin-field">
+        <label for="newCastName">Add Cast / Crew Name</label>
+        <input type="text" id="newCastName" placeholder="e.g., Andrew Garfield" />
+      </div>
+      <div class="admin-field">
+        <label for="newCastRole">Role</label>
+        <input type="text" id="newCastRole" placeholder="e.g., Peter Parker / Spider-Man" />
+      </div>
+    </div>
+
+    <div class="admin-actions">
+      <button class="btn btn-primary" onclick="saveMovieEdits()">Save Movie Details</button>
+      <button class="btn btn-secondary" onclick="addCastMember()">+ Add Cast Member</button>
+      <button class="btn btn-secondary" onclick="resetDefaults()">Reset to Default</button>
+    </div>
+  </section>
+
   <section class="hero" id="overview">
     <div class="poster-card">
-      <span>Marvel Studios</span>
-      <h2>SPIDER-MAN:<br>NO WAY HOME</h2>
+      <span id="posterStudio">Marvel Studios</span>
+      <h2 id="posterTitle">SPIDER-MAN: NO WAY HOME</h2>
     </div>
 
     <div class="hero-info">
       <div class="badge-row">
-        <span class="badge rating">★ 8.2 / 10</span>
+        <span class="badge rating" id="movieRating">★ 8.2 / 10</span>
         <span class="badge">2021</span>
         <span class="badge">PG-13</span>
         <span class="badge">2h 28m</span>
         <span class="badge">Action • Adventure • Sci-Fi</span>
       </div>
 
-      <h1>Spider-Man: No Way Home</h1>
-      <p class="synopsis">
+      <h1 id="movieTitle">Spider-Man: No Way Home</h1>
+      <p class="synopsis" id="movieSynopsis">
         With Spider-Man's identity now revealed, Peter Parker asks Doctor Strange for help. 
         When a spell goes wrong, dangerous foes from other worlds start to appear, forcing Peter 
         to discover what it truly means to be Spider-Man.
@@ -251,32 +387,7 @@
 
   <main class="container" id="cast">
     <h2 class="section-title">Top Cast & Crew</h2>
-    <div class="cast-grid">
-      <div class="cast-card">
-        <h3>Jon Watts</h3>
-        <p>Director</p>
-      </div>
-      <div class="cast-card">
-        <h3>Tom Holland</h3>
-        <p>Peter Parker / Spider-Man</p>
-      </div>
-      <div class="cast-card">
-        <h3>Zendaya</h3>
-        <p>MJ</p>
-      </div>
-      <div class="cast-card">
-        <h3>Benedict Cumberbatch</h3>
-        <p>Doctor Strange</p>
-      </div>
-      <div class="cast-card">
-        <h3>Jacob Batalon</h3>
-        <p>Ned Leeds</p>
-      </div>
-      <div class="cast-card">
-        <h3>Willem Dafoe</h3>
-        <p>Norman Osborn / Green Goblin</p>
-      </div>
-    </div>
+    <div class="cast-grid" id="castGrid"></div>
   </main>
 
   <footer>
@@ -284,14 +395,123 @@
   </footer>
 
   <script>
-    const watchlistBtn = document.getElementById("watchlistBtn");
-    let added = false;
+    const ADMIN_CODE = "cineflix123";
+    const STORAGE_KEY = "cineflix_spiderman_data";
+
+    const defaultData = {
+      title: "Spider-Man: No Way Home",
+      studio: "Marvel Studios",
+      rating: "★ 8.2 / 10",
+      synopsis: "With Spider-Man's identity now revealed, Peter Parker asks Doctor Strange for help. When a spell goes wrong, dangerous foes from other worlds start to appear, forcing Peter to discover what it truly means to be Spider-Man.",
+      cast: [
+        { name: "Jon Watts", role: "Director" },
+        { name: "Tom Holland", role: "Peter Parker / Spider-Man" },
+        { name: "Zendaya", role: "MJ" },
+        { name: "Benedict Cumberbatch", role: "Doctor Strange" },
+        { name: "Jacob Batalon", role: "Ned Leeds" },
+        { name: "Willem Dafoe", role: "Norman Osborn / Green Goblin" }
+      ]
+    };
+
+    let movieData = JSON.parse(localStorage.getItem(STORAGE_KEY)) || structuredClone(defaultData);
+    let isAdmin = false;
+    let addedToWatchlist = false;
+
+    function renderPage() {
+      document.getElementById("movieTitle").textContent = movieData.title;
+      document.getElementById("posterTitle").textContent = movieData.title;
+      document.getElementById("posterStudio").textContent = movieData.studio;
+      document.getElementById("movieRating").textContent = movieData.rating;
+      document.getElementById("movieSynopsis").textContent = movieData.synopsis;
+
+      document.getElementById("editTitle").value = movieData.title;
+      document.getElementById("editStudio").value = movieData.studio;
+      document.getElementById("editRating").value = movieData.rating;
+      document.getElementById("editSynopsis").value = movieData.synopsis;
+
+      const castGrid = document.getElementById("castGrid");
+      castGrid.innerHTML = "";
+      movieData.cast.forEach((member, index) => {
+        const card = document.createElement("div");
+        card.className = "cast-card";
+        card.innerHTML = `
+          <h3>${escapeHtml(member.name)}</h3>
+          <p>${escapeHtml(member.role)}</p>
+          <button class="remove-cast" onclick="removeCastMember(${index})">Remove</button>
+        `;
+        castGrid.appendChild(card);
+      });
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement("div");
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    function toggleAdmin() {
+      if (!isAdmin) {
+        const code = prompt("Enter admin passcode:");
+        if (code !== ADMIN_CODE) {
+          alert("Incorrect passcode.");
+          return;
+        }
+        isAdmin = true;
+      } else {
+        isAdmin = false;
+      }
+
+      document.getElementById("adminPanel").classList.toggle("active", isAdmin);
+      document.body.classList.toggle("admin-mode", isAdmin);
+      document.getElementById("adminToggleBtn").textContent = isAdmin ? "Exit Admin" : "Admin";
+    }
+
+    function saveMovieEdits() {
+      movieData.title = document.getElementById("editTitle").value.trim() || defaultData.title;
+      movieData.studio = document.getElementById("editStudio").value.trim() || defaultData.studio;
+      movieData.rating = document.getElementById("editRating").value.trim() || defaultData.rating;
+      movieData.synopsis = document.getElementById("editSynopsis").value.trim() || defaultData.synopsis;
+
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(movieData));
+      renderPage();
+      alert("Movie details updated!");
+    }
+
+    function addCastMember() {
+      const name = document.getElementById("newCastName").value.trim();
+      const role = document.getElementById("newCastRole").value.trim();
+      if (!name || !role) {
+        alert("Enter both a name and a role.");
+        return;
+      }
+      movieData.cast.push({ name, role });
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(movieData));
+      document.getElementById("newCastName").value = "";
+      document.getElementById("newCastRole").value = "";
+      renderPage();
+    }
+
+    function removeCastMember(index) {
+      movieData.cast.splice(index, 1);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(movieData));
+      renderPage();
+    }
+
+    function resetDefaults() {
+      if (!confirm("Reset movie details and cast back to default?")) return;
+      movieData = structuredClone(defaultData);
+      localStorage.removeItem(STORAGE_KEY);
+      renderPage();
+    }
 
     function toggleWatchlist() {
-      added = !added;
-      watchlistBtn.textContent = added ? "✓ Added to Watchlist" : "+ Add to Watchlist";
-      watchlistBtn.style.backgroundColor = added ? "#15803d" : "#e50914";
+      const btn = document.getElementById("watchlistBtn");
+      addedToWatchlist = !addedToWatchlist;
+      btn.textContent = addedToWatchlist ? "✓ Added to Watchlist" : "+ Add to Watchlist";
+      btn.style.backgroundColor = addedToWatchlist ? "#15803d" : "#e50914";
     }
+
+    renderPage();
   </script>
 
 </body>
