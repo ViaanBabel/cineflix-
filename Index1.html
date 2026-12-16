@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spider-Man: No Way Home | Cineflix</title>
+  <style>
+    :root {
+      --bg-dark: #0b0c10;
+      --card-bg: #161822;
+      --accent-red: #e50914;
+      --text-main: #f3f4f6;
+      --text-muted: #9ca3af;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 6%;
+      background: rgba(11, 12, 16, 0.9);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid #1f2937;
+    }
+
+    .logo {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--accent-red);
+      letter-spacing: 1px;
+      text-decoration: none;
+    }
+
+    nav a {
+      color: var(--text-main);
+      text-decoration: none;
+      margin-left: 1.5rem;
+      font-size: 0.95rem;
+    }
+
+    nav a:hover {
+      color: var(--accent-red);
+    }
+
+    .hero {
+      position: relative;
+      padding: 5rem 6%;
+      background: linear-gradient(to right, #0b0c10 35%, rgba(11, 12, 16, 0.65) 100%),
+                  radial-gradient(circle at 75% 30%, #7f1d1d, #1e3a8a, #0b0c10);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .poster-card {
+      width: 260px;
+      height: 390px;
+      border-radius: 12px;
+      background: linear-gradient(145deg, #991b1b, #1e3a8a);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 1.5rem;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .poster-card span {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: #fca5a5;
+    }
+
+    .poster-card h2 {
+      font-size: 1.5rem;
+      line-height: 1.2;
+      margin-top: 0.3rem;
+    }
+
+    .hero-info {
+      max-width: 680px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+      margin-bottom: 1rem;
+      font-size: 0.85rem;
+    }
+
+    .badge {
+      background: #1f2937;
+      padding: 0.3rem 0.75rem;
+      border-radius: 6px;
+      color: var(--text-muted);
+    }
+
+    .badge.rating {
+      background: #f59e0b;
+      color: #111827;
+      font-weight: 700;
+    }
+
+    .hero-info h1 {
+      font-size: 2.8rem;
+      line-height: 1.15;
+      margin-bottom: 1rem;
+    }
+
+    .synopsis {
+      color: #d1d5db;
+      margin-bottom: 1.8rem;
+      font-size: 1.05rem;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 0.85rem 1.5rem;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.98rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      opacity: 0.92;
+    }
+
+    .btn-primary {
+      background-color: var(--accent-red);
+      color: #fff;
+    }
+
+    .btn-secondary {
+      background-color: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .container {
+      padding: 3rem 6%;
+    }
+
+    .section-title {
+      font-size: 1.5rem;
+      margin-bottom: 1.5rem;
+      border-left: 4px solid var(--accent-red);
+      padding-left: 0.75rem;
+    }
+
+    .cast-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 1.2rem;
+    }
+
+    .cast-card {
+      background: var(--card-bg);
+      padding: 1.2rem;
+      border-radius: 10px;
+      border: 1px solid #1f2937;
+    }
+
+    .cast-card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .cast-card p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      border-top: 1px solid #1f2937;
+      margin-top: 2rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="#" class="logo">CINEFLIX</a>
+    <nav>
+      <a href="#overview">Overview</a>
+      <a href="#cast">Cast</a>
+    </nav>
+  </header>
+
+  <section class="hero" id="overview">
+    <div class="poster-card">
+      <span>Marvel Studios</span>
+      <h2>SPIDER-MAN:<br>NO WAY HOME</h2>
+    </div>
+
+    <div class="hero-info">
+      <div class="badge-row">
+        <span class="badge rating">★ 8.2 / 10</span>
+        <span class="badge">2021</span>
+        <span class="badge">PG-13</span>
+        <span class="badge">2h 28m</span>
+        <span class="badge">Action • Adventure • Sci-Fi</span>
+      </div>
+
+      <h1>Spider-Man: No Way Home</h1>
+      <p class="synopsis">
+        With Spider-Man's identity now revealed, Peter Parker asks Doctor Strange for help. 
+        When a spell goes wrong, dangerous foes from other worlds start to appear, forcing Peter 
+        to discover what it truly means to be Spider-Man.
+      </p>
+
+      <div class="btn-group">
+        <a class="btn btn-primary" href="https://www.youtube.com/results?search_query=Spider-Man+No+Way+Home+full+movie+YouTube+Movies" target="_blank" rel="noopener noreferrer">▶️ Watch Full Movie on YouTube</a>
+        <button class="btn btn-secondary" id="watchlistBtn" onclick="toggleWatchlist()">+ Add to Watchlist</button>
+      </div>
+    </div>
+  </section>
+
+  <main class="container" id="cast">
+    <h2 class="section-title">Top Cast & Crew</h2>
+    <div class="cast-grid">
+      <div class="cast-card">
+        <h3>Jon Watts</h3>
+        <p>Director</p>
+      </div>
+      <div class="cast-card">
+        <h3>Tom Holland</h3>
+        <p>Peter Parker / Spider-Man</p>
+      </div>
+      <div class="cast-card">
+        <h3>Zendaya</h3>
+        <p>MJ</p>
+      </div>
+      <div class="cast-card">
+        <h3>Benedict Cumberbatch</h3>
+        <p>Doctor Strange</p>
+      </div>
+      <div class="cast-card">
+        <h3>Jacob Batalon</h3>
+        <p>Ned Leeds</p>
+      </div>
+      <div class="cast-card">
+        <h3>Willem Dafoe</h3>
+        <p>Norman Osborn / Green Goblin</p>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    Built on GitHub Pages • Cineflix Movie Showcase
+  </footer>
+
+  <script>
+    const watchlistBtn = document.getElementById("watchlistBtn");
+    let added = false;
+
+    function toggleWatchlist() {
+      added = !added;
+      watchlistBtn.textContent = added ? "✓ Added to Watchlist" : "+ Add to Watchlist";
+      watchlistBtn.style.backgroundColor = added ? "#15803d" : "rgba(255, 255, 255, 0.12)";
+    }
+  </script>
+
+</body>
+</html>
